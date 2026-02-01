@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür Dilerim</title>
+<style>
+body {
+    background: #0f0f0f;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+h1 { font-size: 26px; }
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    margin: 10px;
+}
+#yes {
+    background: #4CAF50;
+    color: white;
+}
+#no {
+    background: #f44336;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<h1 id="text">
+Özür dilerim…<br>
+Seni çok özledim.<br>
+Lütfen beni affeder misin? 🥺
+</h1>
+
+<button id="yes">Evet</button>
+<button id="no">Hayır</button>
+
+<audio id="music" src="birden-geldin-aklima.mp3"></audio>
+
+<script>
+let stage = 0;
+const texts = [
+    "Emin misin minik pisicik alıcak… 🐱",
+    "Eyvah… pisiciğe araba çarpacak 😢",
+    "Beni affedip pisiciği kurtarmak ister misin? 🥺🥺",
+    "Bak… senin yüzünden pisicik öldü 😔<br>Hem beni affedip hem ona bir can daha vermek ister misin?"
+];
+
+document.getElementById("no").onclick = () => {
+    document.getElementById("music").play();
+    document.getElementById("text").innerHTML = texts[Math.min(stage, texts.length-1)];
+    stage++;
+    document.getElementById("yes").style.fontSize = (22 + stage * 10) + "px";
+    if (stage >= texts.length) {
+        document.getElementById("no").style.display = "none";
+        document.getElementById("yes").style.width = "100%";
+        document.getElementById("yes").style.height = "60vh";
+    }
+};
+
+document.getElementById("yes").onclick = () => {
+    document.body.innerHTML = "<h1>Teşekkür ederim… ❤️<br>Bu benim için çok değerliydi.</h1>";
+};
+</script>
+
+</body>
+</html>
